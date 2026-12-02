@@ -22,7 +22,7 @@ npm run build:web
 
 ## 高德地图
 
-在项目根目录的 `.env.local` 或构建环境中配置高德地图。GitHub Pages 构建可从仓库的 Actions 变量读取以下两项。修改后重新启动开发服务器或重新打包。
+复制 [`.env.example`](.env.example) 为 `.env.local`，按需填写高德地图配置。GitHub Pages 构建可从仓库的 Actions 变量读取以下两项。修改后重新启动开发服务器或重新打包。
 
 ```dotenv
 VITE_AMAP_WEB_KEY=
@@ -36,5 +36,12 @@ VITE_AMAP_SERVICE_HOST=
 - 天气预报来自 Open-Meteo，数据以 CC BY 4.0 提供。[Open-Meteo](https://open-meteo.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 地名索引来自 GeoNames 和和风天气。[GeoNames](https://www.geonames.org/) · [和风天气城市列表](https://github.com/qwd/LocationList)
 - 地图底图由高德地图提供。[高德地图](https://www.amap.com/)
+
+## 开源许可
+
+云候原创代码和文档采用 [MIT 许可](LICENSE)。第三方依赖、数据和素材适用各自的条款。
+
+- 仓库中的 Leaflet 1.9.4 使用 BSD 2-Clause 许可。[Leaflet 许可](vendor/leaflet/LICENSE)
+- 内置城市索引整理自和风天气城市列表，适用上游条款。[和风天气 LocationList](https://github.com/qwd/LocationList)
 
 © 2026 海色灏茫
