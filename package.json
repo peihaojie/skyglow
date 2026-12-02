@@ -1,0 +1,17 @@
+{
+  "name": "skyglow-uni",
+  "private": true,
+  "scripts": {
+    "dev": "uni",
+    "build:web": "uni build --outDir dist/build/skyglow"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5030820261124002",
+    "vue": "3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5030820261124002",
+    "vite": "5.2.8"
+  }
+}

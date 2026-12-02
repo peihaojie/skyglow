@@ -74,7 +74,7 @@ function renderDirection(event, values, evening) {
   root.replaceChildren();
   const phase = evening ? "日落" : "日出";
   $("rayTitle").textContent = phase + "方向的云层分布";
-  updateRayMap(event, values);
+  updateRayMap(event);
   if (!event) {
     $("rayCaption").textContent = "等待太阳方位和方向云量预报。";
     return;
@@ -162,11 +162,10 @@ function amapCoords({latitude:lat, longitude:lon}) {
     lat + dy*v**1.5*180/(a*(1-eccentricity)*pi)];
 }
 
-let rayLabels = [], mapMarkers = [], mapGeneration = 0;
-function updateRayMap(event, values) {
+function updateRayMap(event) {
   const container = $("rayMap"), link = $("amapLink");
   container.hidden = link.hidden = !event;
-  if (!event) { link.removeAttribute("href"); mapGeneration++; return }
+  if (!event) { link.removeAttribute("href"); return }
   const phase = mode === "sunset" ? "日落" : "日出";
   const markers = [place,...event.points].map((point,i)=>{
     const name = i ? phase+"方向 "+point.km+" 公里" : "观测点 "+place.name.split(" · ")[0].replace(/[,|]/g," ");
@@ -174,25 +173,9 @@ function updateRayMap(event, values) {
   });
   const url = new URL("https://uri.amap.com/marker");
   url.search = new URLSearchParams({markers:markers.join("|"),src:"skyglow",callnative:"0"});
-  const names = ["观测点","35 公里","100 公里"];
-  rayLabels = [values,...event.points.map(p=>p.clouds)].map((clouds,i)=>{
-    const levels = ["高云","中云","低云"].map((name,j)=>{
-      const v = clouds[j];
-      return "<span>"+name+" <b>"+(Number.isFinite(v) ? Math.round(v)+"%" : "—")+"</b></span>";
-    });
-    const info = i && !clouds.length ? (data.loadingRays ? "云量加载中…" : "云量缺测") : levels.join("");
-    const northward = event.points[1].latitude > place.latitude;
-    const direction = i === 1 ? "top" : (i === 0 ? !northward : northward) ? "bottom" : "top";
-    return {direction,content:'<div class="mapCloud"><strong>'+names[i]+'</strong>'+info+'</div>'};
-  });
-  if (link.href === url.href) {
-    mapMarkers.forEach((marker,i)=>marker.setLabel(rayLabels[i]));
-    return;
-  }
+  if (link.href === url.href) return;
   link.href = url.href;
   drawSamplingDiagram(container, event);
-  mapMarkers = [];
-  mountAmap(container, [place,...event.points].map(amapCoords), ++mapGeneration);
 }
 
 function drawSamplingDiagram(container, event) {
@@ -219,39 +202,4 @@ function drawSamplingDiagram(container, event) {
     add("text",{x:cx,y:cy+(km===35 ? 23 : -13),"text-anchor":"middle"},km ? km+" 公里" : "观测点");
   }
   container.replaceChildren(chart);
-}
-
-let sdkPromise, nativeMap;
-function loadAmap(config) {
-  if (sdkPromise) return sdkPromise;
-  window._AMapSecurityConfig = config.serviceHost ? {serviceHost:config.serviceHost} : {securityJsCode:config.securityJsCode};
-  sdkPromise = new Promise((resolve,reject)=>{
-    const script = document.createElement("script");
-    window.skyglowMapReady = () => resolve(window.AMap);
-    script.onerror = () => { sdkPromise = null; script.remove(); reject(new Error("地图加载失败")) };
-    script.src = "https://webapi.amap.com/maps?v=2.0&key="+encodeURIComponent(config.key)+"&callback=skyglowMapReady";
-    document.head.append(script);
-  });
-  return sdkPromise;
-}
-
-async function mountAmap(container, coords, generation) {
-  if (nativeMap) { nativeMap.destroy(); nativeMap = null }
-  const config = window.skyglowAmap;
-  if (!config || !config.key) return;
-  let host;
-  try {
-    const api = await loadAmap(config);
-    if (container.hidden || generation !== mapGeneration) return;
-    host = document.createElement("div");
-    host.className = "nativeMap";
-    container.append(host);
-    nativeMap = new api.Map(host,{viewMode:"2D",center:coords[0],zoom:8,scrollWheel:false});
-    const markers = coords.map((position,i)=>new api.Marker({position,label:rayLabels[i]}));
-    mapMarkers = markers;
-    nativeMap.add([new api.Polyline({path:coords,strokeColor:"#a64432",strokeWeight:3}),...markers]);
-    nativeMap.setFitView(markers,true,[108,66,88,66]);
-  } catch {
-    if (host) host.remove();
-  }
 }

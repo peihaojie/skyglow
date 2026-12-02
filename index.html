@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10121a"><title>云候 · 火烧云预报</title><link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="cities.js"></script><script defer src="amap-config.js"></script><script defer src="charts.js"></script><script defer src="app.js"></script></head>
-<body><header><div class="wrap head"><a class="brand" href="./"><i class="mark" aria-hidden="true">◒</i>云候 <small>SKYGLOW</small></a><button id="method">指数说明</button></div></header>
-<main class="wrap"><div class="intro"><div><h1>火烧云预报</h1><span id="place">深圳 · 默认地点</span></div><div class="actions"><button id="choose">切换城市</button></div></div>
-<section class="hero"><div class="modes"><button data-mode="sunset" aria-pressed="true">晚霞</button><button data-mode="sunrise" aria-pressed="false">朝霞</button></div>
-<div class="shade"></div><div class="herotext"><span id="heroDate">当地预报</span><h2 id="heroLabel">晚霞指数</h2><div class="score"><strong id="score">—</strong><span>/ 100</span></div><b id="verdict">正在读取天气</b></div><span class="artnote">AI 天空示意图</span></section>
-<p class="status" role="status"><span id="status"></span> <button id="retry">刷新预报</button></p>
-<div class="grid"><section class="panel"><h2>未来三天</h2><div id="days"></div></section><section class="panel"><h2>本地气象条件</h2><div id="metrics" class="metrics"></div><p id="event"></p></section></div>
-<section class="panel wide"><h2>逐小时云量变化</h2><p id="hourCaption"></p><div class="scrollTable" id="hourly"></div></section>
-<section class="panel wide"><h2 id="rayTitle">沿太阳方向看云</h2><p id="rayCaption"></p><div id="rayMap" aria-label="观测点与太阳方向取样地图" hidden></div><a id="amapLink" target="_blank" rel="noopener" hidden>在高德地图打开取样点</a><div id="direction"></div></section>
-<footer>天气数据与地名检索由 <a href="https://open-meteo.com/">Open-Meteo</a> 提供 · 在线地名来自 GeoNames · 国内地名索引来自 <a href="https://github.com/qwd/LocationList">和风天气</a><br><small>© 2026 海色灏茫</small></footer></main>
-<dialog id="cities"><button class="close" aria-label="关闭">×</button><h2>选择观测地点</h2><input type="search" id="query" autocomplete="off" placeholder="输入城市名或拼音" aria-label="城市名称"><p id="searchStatus" role="status"></p><div id="results"></div></dialog>
-<dialog id="about"><button class="close" aria-label="关闭">×</button><h2>指数如何计算</h2><p>日出或日落时，中高云可能映出暖色，低云遮挡和降水则可能减弱霞光。页面用太阳升落前后相邻两小时的预报插值，估算当时的观赏条件。</p><p>云层得分取高云适宜度和中云适宜度 × 0.85 中的较大值。云量从 0% 到 55% 时适宜度线性升至 1，55% 至 75% 保持为 1，此后线性降至 0.6。</p><p>沿当天太阳升落方位，在 35 和 100 公里处分别取样。综合云层得分由本地占 70%、方向点平均占 30%。方向低云和超过 60% 的中云还会降低透光系数。缺少一个点时采用另一个，两点均缺失时仅用本地评分。</p><p>指数 = 100 × 综合云层得分 × 方向透光系数 × (1 − 0.8 × 低云比例) × (1 − 0.65 × 降水概率) × 能见度系数。能见度从 0 到 20 公里时，系数由 0.4 线性升至 1，此后保持为 1。</p><p>分数越高，预报条件越有利。权重为经验设定，尚未通过实地观测校准。方向云量来自天气模型网格，局部云隙和山体遮挡仍会影响实际观感。</p></dialog></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#10121a">
+  <title>云候 · 火烧云预报</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
