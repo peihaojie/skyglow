@@ -1,5 +1,7 @@
 # 云候 Skyglow
 
+[在线体验云候](https://www.snowmanbar.com/skyglow)
+
 云候是一个朝霞和晚霞观赏条件预报网站。选择城市后，默认加载观测地当天的预报，点选明天或后天可加载对应日期。逐小时云量按当地时间展示，朝霞为 00:00–12:00，晚霞为 12:00–23:00，同一天的两个时段共用一份数据。页面沿日出或日落方位在 35 和 100 公里处取样，辅助判断远处云层对观赏条件的影响。
 
 指数根据天气模型预报估算，权重尚未通过实地观测校准。天空配图为 AI 示意图。
@@ -18,11 +20,11 @@ npm run build:web
 
 ## H5 发布
 
-`npm run build:web` 的静态产物位于 `dist/build/skyglow`，可部署到站点子目录。GitHub Pages 工作流会在推送 `main` 后构建并部署。首次使用时，在仓库的 **Settings → Pages** 中将发布源设为 **GitHub Actions**。
+`npm run build:web` 的静态产物位于 `dist/build/skyglow`。将该目录的内容部署到站点的 `/skyglow/` 路径。
 
 ## 高德地图
 
-复制 [`.env.example`](.env.example) 为 `.env.local`，按需填写高德地图配置。GitHub Pages 构建可从仓库的 Actions 变量读取以下两项。修改后重新启动开发服务器或重新打包。
+复制 [`.env.example`](.env.example) 为 `.env.local`，按需填写高德地图配置。修改后重新启动开发服务器或重新打包。
 
 ```dotenv
 VITE_AMAP_WEB_KEY=
